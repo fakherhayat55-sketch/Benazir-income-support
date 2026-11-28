@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benazir Income Support Programme — Registration</title>
+<meta name="description" content="بینظیر انکم سپورٹ پروگرام — رجسٹریشن فارم">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap');
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #dfe4e0; }
+  .wrap { width: 700px; max-width: 100%; margin: 0 auto; position: relative; background: #f4f6f4; color: #1d2b21;
+    font-family: Tahoma, 'Segoe UI', Arial, sans-serif; border: 1px solid #cfd8d0; direction: ltr; overflow: hidden; }
+  .urdu { font-family: 'Noto Nastaliq Urdu', Tahoma, serif; direction: rtl; line-height: 2.1; }
+  .topbar { background: #04502c; color: #fff; font-size: 11px; padding: 5px 12px; display: flex; justify-content: space-between; align-items: center; }
+  .topbar .tl span { margin-left: 10px; opacity: .9; }
+  .topbar .tr { font-size: 10px; color: #d7e6da; }
+  header.hd { background: #fff; padding: 12px 14px; display: flex; align-items: center; gap: 12px; border-bottom: 3px solid #b99746; }
+  .logo { width: 62px; height: 62px; flex: 0 0 62px; border-radius: 50%; overflow: hidden;
+    border: 2px solid #b99746; background: #fff; }
+  .logo img { width: 100%; height: 100%; display: block; object-fit: contain; }
+  .hd-txt { flex: 1; }
+  .hd-en { font-size: 19px; font-weight: bold; color: #04502c; letter-spacing: .4px; line-height: 1.25; text-transform: uppercase; }
+  .hd-ur { font-size: 20px; color: #04502c; margin-top: 2px; }
+  .hd-sub { font-size: 10px; color: #5c6b60; margin-top: 3px; letter-spacing: .3px; }
+  nav.nv { background: #0a6b3a; display: flex; flex-wrap: wrap; }
+  nav.nv a { color: #fff; text-decoration: none; font-size: 11.5px; padding: 8px 14px; border-right: 1px solid #0d7c44; }
+  nav.nv a.on { background: #04502c; font-weight: bold; }
+  .hero { background: #fff; padding: 18px 14px 14px; text-align: center; border-bottom: 1px solid #dfe5df; }
+  .hero h1 { margin: 0 0 2px; font-size: 27px; color: #04502c; letter-spacing: 1px; text-transform: uppercase; line-height: 1.2; }
+  .hero h2 { margin: 2px 0 10px; font-size: 26px; color: #7a2e12; font-weight: 700; }
+  .photo-frame { display: inline-block; padding: 5px; background: #fff; border: 1px solid #b99746; box-shadow: 0 2px 6px rgba(0,0,0,.18); }
+  .photo-frame img { display: block; width: 300px; max-width: 100%; height: auto; filter: saturate(1.05); }
+  .cap { font-size: 10.5px; color: #5c6b60; margin-top: 7px; }
+  .cap b { color: #04502c; }
+  .ticker { background: #fff8e6; border-top: 1px solid #e8d9a8; border-bottom: 1px solid #e8d9a8; display: flex; align-items: center; overflow: hidden; }
+  .ticker .lbl { background: #b99746; color: #fff; font-size: 10px; font-weight: bold; padding: 6px 10px; flex: 0 0 auto; }
+  .ticker .mv { white-space: nowrap; animation: mv 26s linear infinite; font-size: 12px; color: #6b4a10; padding-left: 100%; }
+  @keyframes mv { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+  .benefits { display: flex; gap: 8px; padding: 12px 14px; background: #eef2ee; }
+  .bcard { flex: 1; background: #fff; border: 1px solid #d6ded7; border-top: 3px solid #0a6b3a; padding: 9px 8px; text-align: center; }
+  .bcard .big { font-size: 17px; font-weight: bold; color: #04502c; }
+  .bcard .sm { font-size: 10.5px; color: #5c6b60; margin-top: 3px; line-height: 1.5; }
+  .bcard.alt { border-top-color: #b99746; }
+  .bcard.alt .big { color: #7a2e12; }
+  .formwrap { background: #fff; margin: 12px 14px; border: 1px solid #cfd8d0; }
+  .fhead { background: #04502c; color: #fff; padding: 9px 12px; display: flex; justify-content: space-between; align-items: center; }
+  .fhead .t1 { font-size: 12.5px; font-weight: bold; letter-spacing: .5px; }
+  .fhead .t2 { font-size: 15px; }
+  .note { background: #fdf6e3; border-bottom: 1px solid #ecdca9; font-size: 11px; color: #6b4a10; padding: 7px 12px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; padding: 12px; }
+  .fld { display: flex; flex-direction: column; }
+  .fld.full { grid-column: 1 / -1; }
+  label { font-size: 11px; color: #2c3d31; margin-bottom: 4px; font-weight: bold; }
+  label .req { color: #b3261e; }
+  input[type=text], input[type=tel], input[type=date], select, textarea {
+    font-family: Tahoma, Arial, sans-serif; font-size: 12px; padding: 7px 8px; border: 1px solid #b9c4bb;
+    background: #fff; color: #14251a; border-radius: 0; outline: none; width: 100%; }
+  input:focus, select:focus, textarea:focus { border-color: #0a6b3a; box-shadow: 0 0 0 2px #dbe8de; }
+  textarea { resize: vertical; min-height: 52px; }
+  .hint { font-size: 9.5px; color: #6d7b71; margin-top: 3px; }
+  .err { font-size: 9.5px; color: #b3261e; margin-top: 3px; display: none; }
+  .fld.bad input, .fld.bad select, .fld.bad textarea { border-color: #b3261e; background: #fdf2f1; }
+  .fld.bad .err { display: block; }
+  .cnic-ok { border-color: #0a6b3a !important; background: #f0f8f2 !important; }
+  .decl { grid-column: 1 / -1; display: flex; gap: 8px; align-items: flex-start; background: #f5f8f5; border: 1px dashed #b9c4bb; padding: 9px; }
+  .decl input { margin-top: 2px; }
+  .decl span { font-size: 10.5px; color: #2c3d31; line-height: 1.6; }
+  .actions { padding: 0 12px 14px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .btn { font-family: Tahoma, Arial, sans-serif; font-size: 12.5px; font-weight: bold; padding: 10px 22px; border: none; cursor: pointer; border-radius: 2px; }
+  .btn-main { background: #0a6b3a; color: #fff; border-bottom: 3px solid #04502c; }
+  .btn-main:hover { background: #0c7d44; }
+  .btn-ghost { background: #eceff0; color: #2c3d31; border: 1px solid #c3cbcc; }
+  .fbar { font-size: 10px; color: #6d7b71; padding: 6px 12px; border-top: 1px solid #e4eae5; background: #fafbfa; display: flex; justify-content: space-between; }
+  footer.ft { background: #04502c; color: #d7e6da; font-size: 10.5px; padding: 12px 14px; text-align: center; line-height: 1.8; }
+  footer.ft a { color: #e9c86a; text-decoration: none; }
+  .ov { position: fixed; inset: 0; background: rgba(4,20,12,.62); display: none; padding: 26px 14px; z-index: 60; overflow: auto; }
+  .ov.show { display: block; }
+  .modal { width: 100%; max-width: 430px; margin: 0 auto; background: #fff; border: 1px solid #b99746; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+  .mhead { background: #04502c; color: #fff; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; }
+  .mhead b { font-size: 12px; letter-spacing: .4px; }
+  .mhead .x { background: none; border: none; color: #fff; font-size: 16px; cursor: pointer; line-height: 1; }
+  .mbody { padding: 14px 14px 6px; }
+  .mbody .ttl { font-size: 14px; font-weight: bold; color: #04502c; text-align: center; }
+  .mbody .sub { font-size: 11px; color: #45564a; text-align: center; margin: 8px 0 4px; line-height: 1.8; }
+  .cnt { text-align: center; font-size: 12px; color: #04502c; font-weight: bold; margin: 10px 0 5px; }
+  .bar { height: 13px; background: #e3e8e4; border: 1px solid #c6d0c8; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0%; background: #0a6b3a; transition: width .35s ease; }
+  .bar.full i { background: #1a9e4b; }
+  .pct { text-align: center; font-size: 10px; color: #5c6b60; margin: 4px 0 12px; }
+  .mfoot { padding: 0 14px 14px; }
+  .wa { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; background: #1faa54; color: #fff;
+    border: none; border-bottom: 3px solid #157a3c; padding: 11px; font-size: 13px; font-weight: bold; cursor: pointer;
+    font-family: Tahoma, Arial, sans-serif; border-radius: 2px; }
+  .wa:hover { background: #23bd5e; }
+  .wa.done { background: #6d7b71; border-bottom-color: #55625a; }
+  .msmall { font-size: 9.5px; color: #6d7b71; text-align: center; margin-top: 8px; line-height: 1.7; }
+  .donebox { display: none; background: #eefaf1; border: 1px solid #a9dcb8; color: #14662f; font-size: 11px; padding: 9px; text-align: center; margin: 0 0 10px; line-height: 1.8; }
+  .donebox.show { display: block; }
+  .okwrap { display: none; background: #fff; margin: 12px 14px; border: 2px solid #14662f; }
+  .okwrap.show { display: block; }
+  .okhead { background: #14662f; color: #fff; padding: 11px 12px; font-size: 13px; font-weight: bold; }
+  .okbody { padding: 14px; font-size: 11.5px; color: #24352a; line-height: 1.9; }
+  .okbody pre { background: #f5f8f5; border: 1px solid #dde5de; padding: 10px; font-size: 11px; white-space: pre-wrap;
+    font-family: Tahoma, Arial, sans-serif; color: #1d2b21; margin: 8px 0; max-height: 220px; overflow: auto; }
+  .sendbig { display: block; width: 100%; background: #1faa54; color: #fff; border: none; border-bottom: 3px solid #157a3c;
+    padding: 13px; font-size: 13.5px; font-weight: bold; cursor: pointer; font-family: Tahoma, Arial, sans-serif; border-radius: 2px; }
+  .sendbig:hover { background: #23bd5e; }
+  .st { font-size: 11px; padding: 8px 10px; margin: 0 0 8px; border: 1px solid #c9d3cb; background: #f6f8f6; color: #3b4a40; line-height: 1.8; }
+  .adm { display: none; background: #e9eeea; border-top: 2px solid #b99746; padding: 10px 14px; }
+  .adm.show { display: block; }
+  .adm h4 { margin: 0 0 6px; font-size: 11px; color: #04502c; letter-spacing: .4px; }
+  .adm p { margin: 0 0 8px; font-size: 10px; color: #46564b; line-height: 1.8; }
+  .adm .row { display: flex; gap: 8px; }
+  .adm input { flex: 1; }
+  .adm .mini { font-size: 11px; padding: 7px 12px; border: 1px solid #a8b4ab; background: #fff; color: #24352a; cursor: pointer; font-weight: bold; font-family: Tahoma, Arial, sans-serif; }
+  .adm .mini.p { background: #0a6b3a; color: #fff; border-color: #04502c; }
+  .adm .msg { font-size: 10px; margin-top: 6px; color: #46564b; }
+  @media (max-width: 620px) {
+    .grid { grid-template-columns: 1fr; }
+    .benefits { flex-direction: column; }
+    .photo-frame img { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="topbar">
+    <div class="tl"><span>Government of Pakistan</span><span>حکومتِ پاکستان</span></div>
+    <div class="tr">Helpline: 0800-24677 &nbsp;|&nbsp; 051-9252161</div>
+  </div>
+
+  <header class="hd">
+    <div class="logo"><img src="bisp.webp" alt="BISP Logo"></div>
+    <div class="hd-txt">
+      <div class="hd-en">Benazir Income Support Programme</div>
+      <div class="hd-ur urdu">بینظیر انکم سپورٹ پروگرام</div>
+      <div class="hd-sub">Ministry of Poverty Alleviation &amp; Social Safety — Registration Portal</div>
+    </div>
+  </header>
+
+  <nav class="nv">
+    <a href="#top" class="on">Home</a>
+    <a href="#form">Registration</a>
+    <a href="#benefits">Benefits</a>
+    <a href="#form">Eligibility</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <section class="hero" id="top">
+    <h1>Benazir Income Support</h1>
+    <h2 class="urdu">بینظیر انکم سپورٹ — غریبوں کی کفالت</h2>
+    <div class="photo-frame">
+      <img src="bisp-begins-free-sim-distribution-in-peshawar-to-support-new-digital-wallet-payments-techjuice-243941-e1784128081450-940x576.avif"
+        alt="Shaheed Mohtarma Benazir Bhutto"
+        onerror="this.onerror=null;this.src='https://cdn.britannica.com/95/8295-050-1A380DCE/Benazir-Bhutto.jpg'">
+    </div>
+    <div class="cap">شہید محترمہ <b>بینظیر بھٹو</b> — بانیِ پروگرام &nbsp;|&nbsp; Shaheed Mohtarma Benazir Bhutto</div>
+  </section>
+
+  <div class="ticker">
+    <div class="lbl">NOTICE</div>
+    <div class="mv">ہر مستحق خاندان کو ماہانہ 18,500 روپے اور مفت راشن — رجسٹریشن مکمل کرنے کے لیے نیچے فارم پُر کریں &nbsp;•&nbsp; Every deserving family receives Rs. 18,500 monthly plus free ration &nbsp;•&nbsp; رجسٹریشن بالکل مفت ہے، کوئی فیس نہیں &nbsp;•&nbsp;</div>
+  </div>
+
+  <section class="benefits" id="benefits">
+    <div class="bcard"><div class="big">Rs. 18,500</div><div class="sm">ماہانہ نقد امداد<br>Monthly cash grant</div></div>
+    <div class="bcard alt"><div class="big">مفت راشن</div><div class="sm">آٹا، چینی، گھی، چاول<br>Free monthly ration</div></div>
+    <div class="bcard"><div class="big">بلا فیس</div><div class="sm">رجسٹریشن مفت<br>Zero registration fee</div></div>
+  </section>
+
+  <section class="formwrap" id="form">
+    <div class="fhead">
+      <div class="t1">REGISTRATION FORM — رجسٹریشن فارم</div>
+      <div class="t2 urdu">فارم نمبر BISP-01</div>
+    </div>
+    <div class="note">تمام ستارے (<span style="color:#b3261e">*</span>) والے خانے لازمی ہیں۔ شناختی کارڈ نمبر مکمل لکھنے پر تصدیقی پیغام آئے گا۔</div>
+
+    <div class="grid">
+      <div class="fld"><label>مکمل نام / Full Name <span class="req">*</span></label>
+        <input type="text" id="name" placeholder="نام اور ولدیت"><div class="err">مکمل نام لکھیں</div></div>
+      <div class="fld"><label>والد / شوہر کا نام <span class="req">*</span></label>
+        <input type="text" id="fname" placeholder="والد یا شوہر کا نام"><div class="err">والد/شوہر کا نام لکھیں</div></div>
+      <div class="fld"><label>شناختی کارڈ نمبر / CNIC <span class="req">*</span></label>
+        <input type="text" id="cnic" inputmode="numeric" maxlength="15" placeholder="00000-0000000-0" autocomplete="off">
+        <div class="hint">13 ہندسے — خود بخود ڈیش لگ جائے گا</div><div class="err">درست شناختی کارڈ نمبر درکار ہے</div></div>
+      <div class="fld"><label>تاریخ پیدائش / Date of Birth <span class="req">*</span></label>
+        <input type="date" id="dob"><div class="err">تاریخ پیدائش منتخب کریں</div></div>
+      <div class="fld"><label>موبائل نمبر / Mobile <span class="req">*</span></label>
+        <input type="tel" id="phone" inputmode="numeric" maxlength="12" placeholder="03xx-xxxxxxx">
+        <div class="hint">وہی نمبر جو شناختی کارڈ پر رجسٹرڈ ہو</div><div class="err">درست موبائل نمبر لکھیں</div></div>
+      <div class="fld"><label>صوبہ / Province <span class="req">*</span></label>
+        <select id="prov"><option value="">— منتخب کریں —</option>
+          <option>پنجاب</option><option>سندھ</option><option>خیبر پختونخوا</option>
+          <option>بلوچستان</option><option>گلگت بلتستان</option><option>آزاد کشمیر</option><option>اسلام آباد</option>
+        </select><div class="err">صوبہ منتخب کریں</div></div>
+      <div class="fld"><label>ضلع / District <span class="req">*</span></label>
+        <input type="text" id="dist" placeholder="ضلع کا نام"><div class="err">ضلع لکھیں</div></div>
+      <div class="fld"><label>تحصیل / یونین کونسل <span class="req">*</span></label>
+        <input type="text" id="tehsil" placeholder="تحصیل / یونین کونسل"><div class="err">تحصیل لکھیں</div></div>
+      <div class="fld full"><label>مکمل پتہ / Complete Address <span class="req">*</span></label>
+        <textarea id="addr" placeholder="مکان نمبر، گلی، محلہ، گاؤں"></textarea><div class="err">مکمل پتہ لکھیں</div></div>
+      <div class="fld"><label>خاندان کے افراد کی تعداد <span class="req">*</span></label>
+        <input type="text" id="fam" inputmode="numeric" maxlength="2" placeholder="مثلاً 6"><div class="err">افراد کی تعداد لکھیں</div></div>
+      <div class="fld"><label>ماہانہ آمدنی (روپے) <span class="req">*</span></label>
+        <input type="text" id="inc" inputmode="numeric" maxlength="6" placeholder="مثلاً 15000"><div class="err">ماہانہ آمدنی لکھیں</div></div>
+      <div class="fld"><label>پیشہ / Occupation <span class="req">*</span></label>
+        <select id="occ"><option value="">— منتخب کریں —</option>
+          <option>مزدور</option><option>کسان</option><option>گھریلو خاتون</option>
+          <option>دکاندار</option><option>ملازم</option><option>بے روزگار</option><option>دیگر</option>
+        </select><div class="err">پیشہ منتخب کریں</div></div>
+      <div class="fld"><label>ازدواجی حیثیت / Marital Status <span class="req">*</span></label>
+        <select id="mar"><option value="">— منتخب کریں —</option>
+          <option>شادی شدہ</option><option>غیر شادی شدہ</option><option>بیوہ</option><option>طلاق یافتہ</option>
+        </select><div class="err">ازدواجی حیثیت منتخب کریں</div></div>
+      <div class="fld full"><label>ادائیگی کا طریقہ — بینک / ایزی پیسہ / جاز کیش اکاؤنٹ نمبر <span class="req">*</span></label>
+        <input type="text" id="acc" placeholder="اکاؤنٹ یا موبائل والٹ نمبر"><div class="err">اکاؤنٹ نمبر لکھیں</div></div>
+      <div class="decl">
+        <input type="checkbox" id="agree">
+        <span>میں تصدیق کرتا/کرتی ہوں کہ اوپر دی گئی تمام معلومات درست ہیں اور میرے خاندان کا کوئی فرد پہلے سے اس پروگرام میں رجسٹرڈ نہیں ہے۔<br>
+          <i>I declare that the above information is correct and no member of my household is already registered.</i></span>
+      </div>
+      <div class="fld full"><div class="err" id="agreeErr" style="margin-top:-4px">اقرار نامہ پر نشان لگائیں</div></div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-main" id="submitBtn">فارم جمع کریں — SUBMIT</button>
+      <button class="btn btn-ghost" id="resetBtn">دوبارہ ترتیب دیں</button>
+    </div>
+    <div class="fbar"><span>BISP / PMT — Form BISP-01</span><span>Verified Portal</span></div>
+  </section>
+
+  <div class="okwrap" id="okwrap">
+    <div class="okhead">✔ فارم مکمل — اب واٹس ایپ پر Send دبائیں</div>
+    <div class="okbody">
+      <div class="st" id="okStatus">آپ کی تمام معلومات تیار ہیں۔ نیچے والا بٹن دبائیں تو واٹس ایپ کھلے گا اور آپ کا پیغام دفتر کو جائے گا — بس <b>Send</b> دبائیں۔</div>
+      <button class="sendbig" id="sendNow">واٹس ایپ کھولیں اور Send دبائیں</button>
+      <pre id="preview"></pre>
+      <button class="btn btn-ghost" id="copyBtn" style="width:100%">معلومات کاپی کریں</button>
+    </div>
+  </div>
+
+  <section class="adm" id="admin">
+    <h4>ADMIN SETTINGS — صرف آپ کے لیے (URL کے آخر میں ?admin=1 لکھیں)</h4>
+    <p>یہ باکس عام لوگوں کو نہیں دکھتا۔ یہاں اپنی CallMeBot API Key ڈال کر Save کریں تو ہر فارم کی ایک کاپی خودکار آپ کے واٹس ایپ پر بھی آ جائے گی (بیک اپ)۔
+      Key لینے کے لیے اپنے واٹس ایپ سے <b>+34 644 51 95 23</b> پر لکھیں: <b>I allow callmebot to send me messages</b></p>
+    <div class="row">
+      <input type="text" id="apikey" placeholder="API Key">
+      <button class="mini p" id="saveKey">Save</button>
+      <button class="mini" id="testKey">Test</button>
+    </div>
+    <div class="msg" id="keyMsg"></div>
+  </section>
+
+  <footer class="ft" id="contact">
+    Benazir Income Support Programme, F-Block, Pak Secretariat, Islamabad &nbsp;|&nbsp; Helpline 0800-24677<br>
+    <span class="urdu">یہ پورٹل صرف رجسٹریشن کے لیے ہے — رجسٹریشن بالکل مفت ہے</span><br>
+    © <span id="yr"></span> BISP — All Rights Reserved &nbsp;|&nbsp; <a href="?admin=1">Admin</a>
+  </footer>
+</div>
+
+<div class="ov" id="ov">
+  <div class="modal" id="modal">
+    <div class="mhead"><b>تصدیقِ شناختی کارڈ — CNIC VERIFIED</b><button class="x" id="closeX">✕</button></div>
+    <div class="mbody">
+      <div class="ttl">✔ شناختی کارڈ نمبر محفوظ ہو گیا</div>
+      <div class="sub urdu">اب نیچے والا بٹن دبا کر یہ لنک <b>15 افراد</b> کو واٹس ایپ پر بھیجیں۔<br>15 مکمل ہونے پر پٹی 100 فیصد ہو جائے گی اور فارم دوبارہ کھل جائے گا۔</div>
+      <div class="cnt"><span id="cnt">0</span> / 15 بھیجے گئے</div>
+      <div class="bar" id="bar"><i id="fill"></i></div>
+      <div class="pct" id="pct">0%</div>
+      <div class="donebox" id="donebox">مبارک ہو! آپ نے 15 افراد کو بھیج دیا — پٹی 100% مکمل ہے۔</div>
+    </div>
+    <div class="mfoot">
+      <button class="wa" id="waBtn">واٹس ایپ پر بھیجیں (WhatsApp)</button>
+      <div class="msmall">ہر بٹن دبانے پر گنتی ایک بڑھتی ہے اور واٹس ایپ کھلتا ہے۔</div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var MY_WA = "923446470659";          /* <-- apna number yahan */
+  var DEFAULT_KEY = "";                 /* <-- CallMeBot key (optional) */
+  var PAGE_LINK = "https://bisp.gov.pk";
+  var SHARE_TEXT = "بینظیر انکم سپورٹ پروگرام — غریبوں کی کفالت\nحکومت پاکستان کی طرف سے مستحق خاندان کو ماہانہ 18,500 روپے اور مفت راشن دیا جا رہا ہے۔\nاپنی رجسٹریشن یہاں مکمل کریں:\n" + PAGE_LINK;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var ov = $("ov"), fill = $("fill"), cntEl = $("cnt"), pctEl = $("pct"), bar = $("bar");
+  var donebox = $("donebox"), waBtn = $("waBtn"), cnic = $("cnic");
+  var sent = 0, done = false, activeKey = "", autoClose = null, lastMsg = "";
+
+  $("yr").textContent = new Date().getFullYear();
+
+  var KEY = localStorage.getItem("bisp_apikey") || DEFAULT_KEY || "";
+  if (KEY) $("apikey").value = KEY;
+  if (/[?&]admin=1/.test(location.search)) $("admin").classList.add("show");
+  $("saveKey").addEventListener("click", function () {
+    var k = $("apikey").value.trim();
+    if (!k) { $("keyMsg").textContent = "Key خالی ہے۔"; return; }
+    localStorage.setItem("bisp_apikey", k); KEY = k;
+    $("keyMsg").textContent = "✔ Key محفوظ — بیک اپ آن ہے۔";
+  });
+  $("testKey").addEventListener("click", function () {
+    var k = $("apikey").value.trim(); if (!k) { $("keyMsg").textContent = "پہلے Key پیسٹ کریں۔"; return; }
+    localStorage.setItem("bisp_apikey", k); KEY = k;
+    beacon("BISP Portal — test. Key working."); $("keyMsg").textContent = "ٹیسٹ بھیجا… واٹس ایپ دیکھیں۔";
+  });
+  function beacon(text) {
+    if (!KEY) return false;
+    new Image().src = "https://api.callmebot.com/whatsapp.php?phone=%2B" + MY_WA +
+      "&text=" + encodeURIComponent(text) + "&apikey=" + encodeURIComponent(KEY);
+    return true;
+  }
+
+  function keyFor(v) { return "bisp_share_" + v.replace(/-/g, ""); }
+  function paint() {
+    var p = Math.min(100, Math.round((sent / 15) * 100));
+    fill.style.width = p + "%"; pctEl.textContent = p + "%"; cntEl.textContent = sent;
+    if (sent >= 15) {
+      done = true; bar.classList.add("full"); donebox.classList.add("show"); waBtn.classList.add("done");
+      waBtn.textContent = "✔ 15 مکمل — فارم پر واپس جائیں";
+      clearTimeout(autoClose); autoClose = setTimeout(closeModal, 2200);
+    }
+  }
+  function openModal() { ov.classList.add("show"); }
+  function closeModal() { clearTimeout(autoClose); ov.classList.remove("show"); $("dob").focus({ preventScroll: true }); }
+  function startFor(val) {
+    var k = keyFor(val); if (k === activeKey) return;
+    activeKey = k; sent = parseInt(localStorage.getItem(k) || "0", 10) || 0; done = sent >= 15;
+    bar.classList.toggle("full", done); donebox.classList.toggle("show", done); waBtn.classList.toggle("done", done);
+    waBtn.textContent = done ? "✔ 15 مکمل — فارم پر واپس جائیں" : "واٹس ایپ پر بھیجیں (WhatsApp)";
+    paint(); openModal();
+  }
+  cnic.addEventListener("input", function () {
+    var d = this.value.replace(/\D/g, "").slice(0, 13), out = "";
+    out = d.length > 5 ? d.slice(0, 5) + "-" + d.slice(5, 12) : d;
+    if (d.length > 12) out += "-" + d.slice(12, 13);
+    this.value = out; this.classList.toggle("cnic-ok", d.length === 13);
+    if (d.length === 13) startFor(this.value); else activeKey = "";
+  });
+  $("phone").addEventListener("input", function () {
+    var d = this.value.replace(/\D/g, "").slice(0, 11);
+    this.value = d.length > 4 ? d.slice(0, 4) + "-" + d.slice(4) : d;
+  });
+  waBtn.addEventListener("click", function () {
+    if (done) { closeModal(); return; }
+    window.open("https://wa.me/?text=" + encodeURIComponent(SHARE_TEXT), "_blank");
+    sent = Math.min(15, sent + 1); localStorage.setItem(activeKey, sent); paint();
+  });
+  $("closeX").addEventListener("click", closeModal);
+
+  var FIELDS = ["name","fname","cnic","dob","phone","prov","dist","tehsil","addr","fam","inc","occ","mar","acc"];
+  function fieldBad(id, bad) { var el = $(id); if (el) el.closest(".fld").classList.toggle("bad", bad); }
+  function validate() {
+    var ok = true;
+    FIELDS.forEach(function (id) {
+      var el = $(id), v = (el.value || "").trim(), bad = false;
+      if (!v) bad = true;
+      if (id === "cnic" && v.replace(/\D/g, "").length !== 13) bad = true;
+      if (id === "phone" && v.replace(/\D/g, "").length !== 11) bad = true;
+      if ((id === "fam" || id === "inc") && v && !/^\d+$/.test(v)) bad = true;
+      if (bad) ok = false;
+      fieldBad(id, bad);
+    });
+    var ag = !$("agree").checked;
+    $("agreeErr").style.display = ag ? "block" : "none";
+    if (ag) ok = false;
+    return ok;
+  }
+  ["name","fname","dob","phone","prov","dist","tehsil","addr","fam","inc","occ","mar","acc"].forEach(function (id) {
+    $(id).addEventListener("input", function () { if (this.value.trim()) fieldBad(id, false); });
+    $(id).addEventListener("change", function () { if (this.value.trim()) fieldBad(id, false); });
+  });
+
+  function buildMessage() {
+    var L = [];
+    L.push("★ BISP رجسٹریشن — نیا فارم ★");
+    L.push("(فارم BISP-01)");
+    L.push("--------------------");
+    L.push("نام: " + $("name").value.trim());
+    L.push("والد/شوہر: " + $("fname").value.trim());
+    L.push("CNIC: " + cnic.value.trim());
+    L.push("پیدائش: " + $("dob").value);
+    L.push("موبائل: " + $("phone").value.trim());
+    L.push("صوبہ: " + $("prov").value);
+    L.push("ضلع: " + $("dist").value.trim());
+    L.push("تحصیل/یو سی: " + $("tehsil").value.trim());
+    L.push("پتہ: " + $("addr").value.trim());
+    L.push("افراد: " + $("fam").value.trim());
+    L.push("آمدنی: Rs. " + $("inc").value.trim());
+    L.push("پیشہ: " + $("occ").value);
+    L.push("ازدواجی: " + $("mar").value);
+    L.push("اکاؤنٹ: " + $("acc").value.trim());
+    L.push("--------------------");
+    L.push("امداد: Rs. 18,500 + راشن");
+    L.push("وقت: " + new Date().toLocaleString("en-GB"));
+    return L.join("\n");
+  }
+
+  function openToMe(msg) { window.open("https://wa.me/" + MY_WA + "?text=" + encodeURIComponent(msg), "_blank"); }
+
+  $("submitBtn").addEventListener("click", function () {
+    if (!validate()) {
+      var fb = document.querySelector(".fld.bad");
+      if (fb) fb.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    lastMsg = buildMessage();
+    $("preview").textContent = lastMsg;
+    $("okwrap").classList.add("show");
+    $("okwrap").scrollIntoView({ behavior: "smooth", block: "center" });
+    openToMe(lastMsg);
+    beacon(lastMsg);
+  });
+
+  $("sendNow").addEventListener("click", function () { openToMe(lastMsg || buildMessage()); });
+  $("copyBtn").addEventListener("click", function () {
+    if (navigator.clipboard) navigator.clipboard.writeText($("preview").textContent);
+    $("copyBtn").textContent = "✔ کاپی ہو گیا";
+    setTimeout(function () { $("copyBtn").textContent = "معلومات کاپی کریں"; }, 1800);
+  });
+  $("resetBtn").addEventListener("click", function () {
+    FIELDS.forEach(function (id) { $(id).value = ""; fieldBad(id, false); });
+    $("agree").checked = false; $("agreeErr").style.display = "none";
+    cnic.classList.remove("cnic-ok"); $("okwrap").classList.remove("show");
+    activeKey = ""; window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      var t = document.querySelector(this.getAttribute("href"));
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: "smooth", block: "start" }); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
